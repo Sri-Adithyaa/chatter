@@ -92,7 +92,7 @@ int main()
 	}
 	else
 	{
-	printf("server is in Sleep state/n");
+	printf("server is in Sleep state\n");
 	return 0;
 	}
 	printf("IMPORTANT NOTE:\n");
