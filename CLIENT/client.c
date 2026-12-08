@@ -75,6 +75,7 @@ int main()
 	char name[25];
 	printf("enter your name to connect to the server: ");
 	scanf(" %[^\n]",name);
+	getchar();
 
 //manual settings
 	struct termios old, New;
@@ -102,7 +103,12 @@ int main()
 	name[len+1]=':';
 	name[len+2]='\0';
 	thread_of_recv(sock_fd);
-
+	
+	char *tmp=" joined the room\n";	
+	strcpy(buffer,name);
+	strcat(buffer,tmp);
+	send(sock_fd,&buffer,strlen(buffer),0); 
+	
 	printf("\ntype (exit) to close the application \n");
 	printf("enter your message: ");
 	while(true)
